@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yana Designer — Couture Atelier, Jayanagar Bangalore</title>
+  <meta name="description" content="Yana Designer — a husband-and-wife couture atelier in Jayanagar, Bangalore. Custom lehengas, bridal gowns, blouses, Indo-Western and every ethnic dream, tailored by hand." />
+  <link rel="icon" type="image/svg+xml" href="yanadesigner-logo.jpg" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Bodoni Moda + Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Lenis smooth scroll -->
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bone: '#F4F2ED',
+            bone2: '#EAE7E0',
+            ink: '#121212',
+            ash: '#5A5A5A',
+            crimson: '#7A1C1C',
+            gold: '#B59E7A'
+          },
+          fontFamily: {
+            serif: ['"Bodoni Moda"', 'serif'],
+            sans: ['Outfit', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body { background: #F4F2ED; color: #121212; font-family: 'Outfit', sans-serif; }
+    * { -webkit-font-smoothing: antialiased; }
+    ::selection { background: #121212; color: #F4F2ED; }
+    body { overscroll-behavior: none; }
+#cursorDot{
+    background: #000;
+    transition: background .3s;
+}
+
+#cursorRing{
+    border: 2px solid #000;
+    transition: border-color .3s;
+}
+
+/* White cursor on dark background */
+body.cursor-white #cursorDot{
+    background: #fff;
+}
+
+body.cursor-white #cursorRing{
+    border-color: #fff;
+}
+    /* Grain overlay */
+    .grain::before {
+      content: "";
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.07 0 0 0 0 0.07 0 0 0 0 0.07 0 0 0 0.35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+      opacity: 0.22;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      z-index: 60;
+    }
+
+    /* Custom cursor */
+    .cursor-dot, .cursor-ring { position: fixed; top:0; left:0; pointer-events:none; z-index:100; border-radius:9999px; transform: translate3d(-100px,-100px,0); }
+    .cursor-dot { width:6px; height:6px; background:#121212; }
+    .cursor-ring { width:36px; height:36px; border:1px solid #121212; transition: width .3s ease, height .3s ease, background-color .3s ease, opacity .3s ease; }
+    .cursor-hover .cursor-ring { width: 72px; height: 72px; background: rgba(18,18,18,0.06); }
+    @media (max-width: 900px) { .cursor-dot, .cursor-ring { display:none; } body { cursor: auto; } }
+    @media (min-width: 901px) { body { cursor: none; } a, button, input, textarea, select, label { cursor: none; } }
+
+    /* Line reveal helpers */
+    .clip-mask { overflow: hidden; display: inline-block; line-height: 0.95; }
+    .clip-line { display: inline-block; transform: translateY(110%); will-change: transform; }
+
+    /* Marquee outlined text */
+    .outline-text {
+      -webkit-text-stroke: 1px #121212;
+      color: transparent;
+    }
+
+    /* Section divider hairline */
+    .hairline { height: 1px; background: #121212; width: 100%; transform-origin: left; }
+
+    /* Underline animation */
+    .link-underline { position: relative; }
+    .link-underline::after {
+      content: ""; position: absolute; left:0; bottom:-4px; width:100%; height:1px; background:#121212;
+      transform: scaleX(0); transform-origin: right; transition: transform .5s cubic-bezier(.7,0,.2,1);
+    }
+    .link-underline:hover::after { transform: scaleX(1); transform-origin: left; }
+
+    /* Form inputs */
+    .field {
+      background: transparent; border: 0; border-bottom: 1px solid #121212;
+      padding: 14px 2px 10px; width: 100%; font-family: 'Outfit', sans-serif;
+      color: #121212; font-size: 15px; outline: none;
+      transition: border-color .3s ease, transform .3s ease;
+    }
+    .field::placeholder { color: rgba(18,18,18,0.35); font-weight: 300; }
+    .field:focus { border-color: #7A1C1C; }
+    .field-label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color:#5A5A5A; display:block; margin-bottom: 6px; }
+
+    /* Button ripple pill */
+    .pill-btn { position: relative; overflow: hidden; isolation: isolate; }
+    .pill-btn > span { position: relative; z-index: 2; }
+    .pill-btn::before {
+      content: ""; position: absolute; inset: 0; background: #F4F2ED; z-index: 1;
+      transform: translateY(100%); transition: transform .55s cubic-bezier(.7,0,.2,1);
+    }
+    .pill-btn:hover::before { transform: translateY(0%); }
+    .pill-btn:hover { color: #121212; }
+
+    /* Collection card image */
+    .frame { overflow: hidden; }
+    .frame img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: grayscale(18%) contrast(108%) brightness(96%);
+      transform: scale(1.02);
+      transition: transform 1.2s cubic-bezier(.25,1,.5,1), filter .8s ease;
+    }
+    .frame:hover img { transform: scale(1.06); filter: grayscale(0%) contrast(112%) brightness(100%); }
+
+    /* Reveal on scroll */
+    .reveal-up { opacity: 0; transform: translateY(30px); }
+
+    /* Ticker */
+    .ticker-track { display: flex; gap: 3rem; white-space: nowrap; will-change: transform; }
+
+    /* Chapter number */
+    .chapter-num { font-family: 'Bodoni Moda', serif; font-weight: 900; font-style: italic; line-height: 0.85; }
+
+    /* Nav blur */
+    nav.top { backdrop-filter: blur(14px); background: rgba(244,242,237,0.72); }
+
+    /* Hide scrollbars on horizontal scroll containers */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Preloader */
+    #preloader {
+      position: fixed; inset: 0; background: #121212; color: #F4F2ED; z-index: 200;
+      display: flex; align-items: flex-end; justify-content: space-between; padding: 40px;
+      font-family: 'Outfit'; letter-spacing: .18em; text-transform: uppercase; font-size: 11px;
+    }
+    #preloader .big {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 22vw; font-weight: 900;
+      line-height: 1; color: #F4F2ED; letter-spacing: -0.02em;
+    }
+
+    /* Focus rings for a11y */
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid #7A1C1C; outline-offset: 3px;
+    }
+
+    /* Radio pill for form categories */
+    .cat-tab { border: 1px solid #121212; padding: 10px 18px; border-radius: 9999px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; transition: all .35s ease; }
+    .cat-tab.active { background: #121212; color: #F4F2ED; }
+  </style>
+</head>
+<body class="grain">
+
+  <!-- Preloader -->
+  <div id="preloader" data-testid="preloader">
+    <span>Yana Designer</span>
+    <div class="big"><span id="pre-count">00</span></div>
+    <span>Jayanagar / Bengaluru</span>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Top Nav -->
+  <nav class="bg-white fixed top-0 left-0 right-0 z-50 px-6 md:px-10 py-5 flex items-center justify-between border-b border-black/10">
+    <a href="#top" data-testid="nav-logo" class="flex items-center gap-2">
+      <img src="yanadesigner-logo.jpg" style="width: 60px;">
+    </a>
+    <ul class="hidden md:flex items-center gap-8 text-[11px] tracking-[0.22em] uppercase">
+      <li><a href="#atelier" class="link-underline" data-testid="nav-atelier">Atelier</a></li>
+      <li><a href="#manifesto" class="link-underline" data-testid="nav-manifesto">Manifesto</a></li>
+      <li><a href="#collections" class="link-underline" data-testid="nav-collections">Collections</a></li>
+      <li><a href="#voices" class="link-underline" data-testid="nav-voices">Voices</a></li>
+      <li><a href="#measure" class="link-underline" data-testid="nav-measure">Measure</a></li>
+      <li><a href="#visit" class="link-underline" data-testid="nav-visit">Visit</a></li>
+      <li><a href="https://www.instagram.com/yanadesignerofficial/" target="_blank" rel="noopener" class="link-underline" data-testid="nav-instagram">Instagram</a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&query=Yana+Designer+Jayanagar+Bangalore" target="_blank" rel="noopener" class="link-underline" data-testid="nav-reviews">Reviews</a></li>
+    </ul>
+    <a href="https://wa.me/919611789190" target="_blank" rel="noopener" data-testid="nav-whatsapp"
+       class="pill-btn hidden md:inline-flex items-center gap-2 border border-ink bg-ink text-bone px-5 py-3 rounded-full text-[11px] tracking-[0.22em] uppercase">
+       <span>WhatsApp Us</span>
+    </a>
+    <a href="#measure" class="md:hidden text-[11px] tracking-[0.22em] uppercase border-b border-ink pb-1" data-testid="nav-mobile-cta">Measure →</a>
+  </nav>
+
+  <!-- ============================ HERO ============================ -->
+  <section id="top" class="relative min-h-[100svh] px-6 md:px-10 pt-32 md:pt-40 pb-16 overflow-hidden">
+    <!-- Overline row -->
+    <div class="flex items-center justify-between text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-ash">
+      <span>Est. Bengaluru</span>
+      <span class="hidden md:inline">A husband & wife atelier</span>
+      <span>N 12.92° · E 77.58°</span>
+    </div>
+
+    <!-- Kinetic Headline -->
+    <div class="mt-10 md:mt-14 select-none" data-testid="hero-headline">
+      <div class="clip-mask block">
+        <span class="clip-line font-serif font-black italic text-ink text-[18vw] md:text-[15vw] leading-[0.9] tracking-[-0.02em]">Yana,</span>
+      </div>
+      <div class="clip-mask block">
+        <span class="clip-line font-serif font-black text-ink text-[18vw] md:text-[15vw] leading-[0.9] tracking-[-0.02em]">stitched</span>
+      </div>
+      <div class="clip-mask block relative">
+        <span class="clip-line font-serif font-black text-ink text-[18vw] md:text-[15vw] leading-[0.9] tracking-[-0.02em]">
+          for <span class="italic text-crimson">every</span> woman.
+        </span>
+      </div>
+    </div>
+
+    <!-- Hero body row -->
+    <div class="mt-14 md:mt-24 grid grid-cols-12 gap-8 items-end">
+      <div class="col-span-12 md:col-span-4 order-2 md:order-1">
+        <p class="reveal-up text-ink/85 text-base md:text-lg leading-relaxed max-w-sm">
+          A boutique of two hands, four eyes, and one obsession — the woman
+          in front of the mirror. Bridal gowns, lehengas, blouses, Indo-Western,
+          every ethnic dream — <span class="italic font-serif">tailored, never templated.</span>
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#measure" data-testid="hero-cta-measure"
+             class="pill-btn inline-flex items-center gap-3 bg-ink text-bone px-6 py-4 rounded-full text-[11px] tracking-[0.24em] uppercase">
+            <span>Book a Fitting</span>
+          </a>
+          <a href="#collections" data-testid="hero-cta-collections"
+             class="inline-flex items-center gap-3 border border-ink px-6 py-4 rounded-full text-[11px] tracking-[0.24em] uppercase link-underline">
+            View Collections
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero parallax portrait -->
+      <div class="col-span-12 md:col-span-5 md:col-start-8 order-1 md:order-2">
+        <div class="relative w-full aspect-[3/4] frame border border-black/10" data-testid="hero-image-frame">
+          <img id="heroImg" data-speed="-0.15"
+               src="img/craft.png"
+               alt="Bride in crimson couture — Yana Designer" />
+          <div class="absolute bottom-4 left-4 text-bone/90 text-[10px] tracking-[0.28em] uppercase mix-blend-difference">
+            Chapter 01 / The Red Room
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="mt-20 flex items-center gap-4 text-[10px] tracking-[0.3em] uppercase text-ash">
+      <div class="w-16 h-px bg-ink"></div>
+      <span>Scroll — Enter the Atelier</span>
+    </div>
+  </section>
+
+  <!-- ============================ ABOUT / DUO ============================ -->
+  <section id="atelier" class="relative px-6 md:px-10 py-28 md:py-40 border-t border-ink/15">
+    <div class="grid grid-cols-12 gap-8 md:gap-16">
+      <div class="col-span-12 md:col-span-5">
+        <div class="frame w-full aspect-[3/4]">
+          <img data-speed="-0.08"
+               src="https://images.unsplash.com/photo-1596484552993-aec4311d3381?crop=entropy&cs=srgb&fm=jpg&w=1200&q=85&ixlib=rb-4.1.0"
+               alt="Yana Designer atelier — hanging couture" />
+        </div>
+      </div>
+      <div class="col-span-12 md:col-span-6 md:col-start-7">
+        <div class="text-[10px] tracking-[0.32em] uppercase text-ash reveal-up">Ⅰ · The Duo</div>
+        <h2 class="mt-4 font-serif font-black text-4xl md:text-6xl leading-[0.95] tracking-[-0.01em] reveal-up">
+          Two hands. <span class="italic">One vision.</span>
+        </h2>
+        <p class="mt-8 text-ink/85 max-w-xl leading-relaxed reveal-up">
+          Yana Designer was founded by a husband-and-wife creative duo who believe
+          couture is not a service — it is a <span class="italic font-serif">conversation.</span>
+          One sketches with a needle, the other paints with fabric.
+          Together, they have quietly become one of Bengaluru's most sought-after boutiques —
+          tucked in 4th T Block, Jayanagar — trusted with weddings, first fittings,
+          and every milestone in between.
+        </p>
+        <div class="mt-12 grid grid-cols-3 gap-6 max-w-md">
+          <div class="reveal-up">
+            <div class="font-serif italic font-black text-4xl md:text-5xl leading-none">10<span class="text-crimson">+</span></div>
+            <div class="mt-2 text-[10px] tracking-[0.24em] uppercase text-ash">Years in Craft</div>
+          </div>
+          <div class="reveal-up">
+            <div class="font-serif italic font-black text-4xl md:text-5xl leading-none">2K<span class="text-crimson">+</span></div>
+            <div class="mt-2 text-[10px] tracking-[0.24em] uppercase text-ash">Brides Dressed</div>
+          </div>
+          <div class="reveal-up">
+            <div class="font-serif italic font-black text-4xl md:text-5xl leading-none">1<span class="text-crimson">.</span></div>
+            <div class="mt-2 text-[10px] tracking-[0.24em] uppercase text-ash">Atelier · Jayanagar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ MANIFESTO ============================ -->
+  <section id="manifesto" class="relative px-6 md:px-10 py-24 md:py-32 bg-bone2 border-y border-ink/15">
+    <div class="flex items-baseline justify-between mb-16">
+      <h3 class="font-serif font-black italic text-5xl md:text-7xl leading-none">The Manifesto</h3>
+      <span class="text-[10px] tracking-[0.28em] uppercase text-ash hidden md:inline">Four Chapters · Read Slowly</span>
+    </div>
+
+    <div class="grid grid-cols-1">
+      <!-- Chapter -->
+      <div class="chapter grid grid-cols-12 gap-6 py-10 md:py-14 border-t border-ink/25 items-start reveal-up">
+        <div class="col-span-3 md:col-span-2 chapter-num text-[16vw] md:text-[10vw] text-ink">01</div>
+        <div class="col-span-9 md:col-span-6 md:col-start-4">
+          <h4 class="font-serif text-3xl md:text-4xl leading-tight">A dress should <span class="italic">remember</span> the wearer, not the trend.</h4>
+        </div>
+        <p class="col-span-12 md:col-span-3 md:col-start-10 text-ink/70 leading-relaxed text-sm">
+          We refuse fast fashion. Every silhouette is drafted around the woman
+          standing in front of us — never a template, never a hurry.
+        </p>
+      </div>
+
+      <div class="chapter grid grid-cols-12 gap-6 py-10 md:py-14 border-t border-ink/25 items-start reveal-up">
+        <div class="col-span-3 md:col-span-2 chapter-num text-[16vw] md:text-[10vw] text-ink">02</div>
+        <div class="col-span-9 md:col-span-6 md:col-start-4">
+          <h4 class="font-serif text-3xl md:text-4xl leading-tight">Fabric is <span class="italic">architecture</span>. Fit is <span class="italic">soul</span>.</h4>
+        </div>
+        <p class="col-span-12 md:col-span-3 md:col-start-10 text-ink/70 leading-relaxed text-sm">
+          Silk, tulle, banarasi, organza — sourced by hand, cut with intent, hand-finished
+          in our Jayanagar workroom.
+        </p>
+      </div>
+
+      <div class="chapter grid grid-cols-12 gap-6 py-10 md:py-14 border-t border-ink/25 items-start reveal-up">
+        <div class="col-span-3 md:col-span-2 chapter-num text-[16vw] md:text-[10vw] text-ink">03</div>
+        <div class="col-span-9 md:col-span-6 md:col-start-4">
+          <h4 class="font-serif text-3xl md:text-4xl leading-tight">For the <span class="italic">grandmother, the mother, the bride, the little princess.</span></h4>
+        </div>
+        <p class="col-span-12 md:col-span-3 md:col-start-10 text-ink/70 leading-relaxed text-sm">
+          Four generations, one atelier. Because heirlooms shouldn't wait for a wedding.
+        </p>
+      </div>
+
+      <div class="chapter grid grid-cols-12 gap-6 py-10 md:py-14 border-t border-b border-ink/25 items-start reveal-up">
+        <div class="col-span-3 md:col-span-2 chapter-num text-[16vw] md:text-[10vw] text-ink">04</div>
+        <div class="col-span-9 md:col-span-6 md:col-start-4">
+          <h4 class="font-serif text-3xl md:text-4xl leading-tight">A fitting is a <span class="italic">promise</span>, not a purchase.</h4>
+        </div>
+        <p class="col-span-12 md:col-span-3 md:col-start-10 text-ink/70 leading-relaxed text-sm">
+          You walk in with an idea. You leave with a garment that only exists
+          because you exist.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ COLLECTIONS ============================ -->
+  <section id="collections" class="relative px-6 md:px-10 py-28 md:py-40">
+    <div class="flex items-end justify-between flex-wrap gap-6 mb-14">
+      <div>
+        <div class="text-[10px] tracking-[0.32em] uppercase text-ash">Ⅱ · The House</div>
+        <h3 class="mt-4 font-serif font-black text-5xl md:text-7xl leading-[0.9]">Signature <span class="italic">Craft</span></h3>
+      </div>
+      <p class="text-ink/70 max-w-sm leading-relaxed">
+        Bridal, ceremonial, contemporary, playful — five living archives, each stitched
+        to be worn, not admired from a distance.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-12 gap-4 md:gap-6">
+      <!-- Card 1 -->
+      <a href="#measure" class="col-span-12 md:col-span-7 group reveal-up" data-testid="collection-lehenga">
+        <div class="frame aspect-[16/11] border border-ink/10">
+          <img src="https://images.pexels.com/photos/11726516/pexels-photo-11726516.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1400"
+               alt="Vibrant orange lehenga — Yana Designer" />
+        </div>
+        <div class="mt-4 flex items-center justify-between">
+          <h4 class="font-serif text-2xl md:text-3xl">Bridal Lehenga <span class="italic text-crimson">— No. I</span></h4>
+          <span class="text-[10px] tracking-[0.28em] uppercase text-ash">01 / 05</span>
+        </div>
+      </a>
+
+      <a href="#measure" class="col-span-12 md:col-span-5 group reveal-up" data-testid="collection-gown">
+        <div class="frame aspect-[3/4] border border-ink/10">
+          <img src="https://images.unsplash.com/photo-1756483509254-3cc48a5a15b2?crop=entropy&cs=srgb&fm=jpg&w=900&q=85&ixlib=rb-4.1.0"
+               alt="Couture gowns — Yana Designer" />
+        </div>
+        <div class="mt-4 flex items-center justify-between">
+          <h4 class="font-serif text-2xl md:text-3xl">Couture Gowns <span class="italic text-crimson">— No. II</span></h4>
+          <span class="text-[10px] tracking-[0.28em] uppercase text-ash">02 / 05</span>
+        </div>
+      </a>
+
+      <a href="#measure" class="col-span-12 md:col-span-4 group reveal-up" data-testid="collection-blouse">
+        <div class="frame aspect-[3/4] border border-ink/10">
+          <img src="https://images.unsplash.com/photo-1503160865267-af4660ce7bf2?crop=entropy&cs=srgb&fm=jpg&w=900&q=85&ixlib=rb-4.1.0"
+               alt="Bridal blouse craft — Yana Designer" />
+        </div>
+        <div class="mt-4 flex items-center justify-between">
+          <h4 class="font-serif text-2xl md:text-3xl">Bespoke Blouses <span class="italic text-crimson">— No. III</span></h4>
+          <span class="text-[10px] tracking-[0.28em] uppercase text-ash">03 / 05</span>
+</div>
+      </a>
+
+      <a href="#measure" class="col-span-12 md:col-span-4 group reveal-up" data-testid="collection-indowestern">
+        <div class="frame aspect-[3/4] border border-ink/10">
+          <img src="https://images.unsplash.com/photo-1708534246051-7f47b279e94b?crop=entropy&cs=srgb&fm=jpg&w=900&q=85&ixlib=rb-4.1.0"
+               alt="Indo-Western silhouette — Yana Designer" />
+        </div>
+        <div class="mt-4 flex items-center justify-between">
+          <h4 class="font-serif text-2xl md:text-3xl">Kurti · Salwar <span class="italic text-crimson">— No. IV</span></h4>
+          <span class="text-[10px] tracking-[0.28em] uppercase text-ash">04 / 05</span>
+        </div>
+      </a>
+
+      <a href="#measure" class="col-span-12 md:col-span-4 group reveal-up" data-testid="collection-kurti">
+        <div class="frame aspect-[3/4] border border-ink/10 bg-bone2">
+          <img src="img/p13.png"
+               alt="Kurti & salwar craft — Yana Designer" />
+        </div>
+        <div class="mt-4 flex items-center justify-between">
+          <h4 class="font-serif text-2xl md:text-3xl">Indo-Western <span class="italic text-crimson">— No. V</span></h4>
+          <span class="text-[10px] tracking-[0.28em] uppercase text-ash">05 / 05</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================ MARQUEE ============================ -->
+  <section class="relative py-14 md:py-20 border-y border-ink/20 overflow-hidden bg-bone">
+    <div class="ticker-track" id="ticker">
+      <!-- Repeating content -->
+      <div class="flex items-center gap-16 shrink-0">
+        <span class="font-serif italic font-black text-[10vw] md:text-[8vw] leading-none outline-text">Luxury Couture</span>
+        <span class="text-crimson text-[8vw] md:text-[6vw]">✦</span>
+        <span class="font-serif font-black text-[10vw] md:text-[8vw] leading-none">Every Generation</span>
+        <span class="text-crimson text-[8vw] md:text-[6vw]">✦</span>
+        <span class="font-serif italic font-black text-[10vw] md:text-[8vw] leading-none outline-text">Custom Tailored</span>
+        <span class="text-crimson text-[8vw] md:text-[6vw]">✦</span>
+        <span class="font-serif font-black text-[10vw] md:text-[8vw] leading-none">Jayanagar Atelier</span>
+        <span class="text-crimson text-[8vw] md:text-[6vw]">✦</span>
+      </div>
+      <div class="flex items-center gap-16 shrink-0" aria-hidden="true">
+        <span class="font-serif italic font-black text-[10vw] md:text-[8vw] leading-none outline-text">Luxury Couture</span>
+        <span class="text-crimson text-[8vw] md:text-[6vw]">✦</span>
+        <span class="font-serif font-black text-[10vw] md:text-[8vw] leading-none">Every Generation</span>
+        <span class="text-crimson text-[8vw] md:text-[6vw]">✦</span>
+        <span class="font-serif italic font-black text-[10vw] md:text-[8vw] leading-none outline-text">Custom Tailored</span>
+        <span class="text-crimson text-[8vw] md:text-[6vw]">✦</span>
+        <span class="font-serif font-black text-[10vw] md:text-[8vw] leading-none">Jayanagar Atelier</span>
+        <span class="text-crimson text-[8vw] md:text-[6vw]">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ AGES SERVED ============================ -->
+  <section class="px-6 md:px-10 py-28 md:py-40">
+    <div class="grid grid-cols-12 gap-8 items-end mb-16">
+      <div class="col-span-12 md:col-span-6">
+        <div class="text-[10px] tracking-[0.32em] uppercase text-ash">Ⅲ · Whom We Dress</div>
+        <h3 class="mt-4 font-serif font-black text-5xl md:text-7xl leading-[0.9]">Four <span class="italic">generations</span>, one wardrobe.</h3>
+      </div>
+      <p class="col-span-12 md:col-span-5 md:col-start-8 text-ink/70 leading-relaxed">
+        From the little princess at her first Diwali, to the bride,
+        to the mother of the bride, to the grandmother in soft weightless silk —
+        our tape measure knows every shape of love.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+      <div class="reveal-up">
+        <div class="text-[10px] tracking-[0.28em] uppercase text-ash">01</div>
+        <div class="mt-3 border-t border-ink pt-4">
+          <div class="font-serif italic text-3xl md:text-4xl leading-tight">The little princess</div>
+          <p class="mt-3 text-sm text-ink/70 leading-relaxed">Frocks, lehenga-cholis, first-Diwali gowns — small stitches, tall dreams.</p>
+        </div>
+      </div>
+      <div class="reveal-up">
+        <div class="text-[10px] tracking-[0.28em] uppercase text-ash">02</div>
+        <div class="mt-3 border-t border-ink pt-4">
+          <div class="font-serif italic text-3xl md:text-4xl leading-tight">The bride</div>
+          <p class="mt-3 text-sm text-ink/70 leading-relaxed">Bridal lehengas, couture gowns, reception silhouettes — the aisle, redrawn.</p>
+        </div>
+      </div>
+      <div class="reveal-up">
+        <div class="text-[10px] tracking-[0.28em] uppercase text-ash">03</div>
+        <div class="mt-3 border-t border-ink pt-4">
+          <div class="font-serif italic text-3xl md:text-4xl leading-tight">The mother</div>
+          <p class="mt-3 text-sm text-ink/70 leading-relaxed">Silk sarees, statement blouses, dignified Indo-Western — for the woman who raised her.</p>
+        </div>
+      </div>
+      <div class="reveal-up">
+        <div class="text-[10px] tracking-[0.28em] uppercase text-ash">04</div>
+        <div class="mt-3 border-t border-ink pt-4">
+          <div class="font-serif italic text-3xl md:text-4xl leading-tight">The grandmother</div>
+          <p class="mt-3 text-sm text-ink/70 leading-relaxed">Feather-light drapes, soft cottons, gentle tailoring — comfort with couture.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ TESTIMONIALS CAROUSEL ============================ -->
+  <section id="voices" class="relative px-6 md:px-10 py-28 md:py-40 border-t border-ink/15">
+    <div class="grid grid-cols-12 gap-8 md:gap-16 items-start">
+      <div class="col-span-12 md:col-span-4">
+        <div class="text-[10px] tracking-[0.32em] uppercase text-ash">Interlude · Voices</div>
+        <h3 class="mt-4 font-serif font-black text-5xl md:text-7xl leading-[0.9]">In their <span class="italic">own words.</span></h3>
+
+        <div class="mt-10 flex items-baseline gap-3">
+          <span class="font-serif italic font-black text-7xl md:text-8xl leading-none">4.7</span>
+          <div class="pb-2">
+            <div class="flex gap-1 text-crimson text-lg">★★★★★</div>
+            <div class="mt-1 text-[10px] tracking-[0.24em] uppercase text-ash">71 verified reviews</div>
+          </div>
+        </div>
+
+        <p class="mt-6 text-ink/75 leading-relaxed max-w-sm">
+          Every quote here is a real customer's own words —
+          pulled from public listings, unedited.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="https://www.google.com/maps/search/?api=1&query=Yana+Designer+Jayanagar+Bangalore" target="_blank" rel="noopener"
+             data-testid="voices-read-google"
+             class="inline-flex items-center gap-2 border border-ink px-5 py-3 rounded-full text-[10px] tracking-[0.24em] uppercase link-underline">
+            Read on Google →
+          </a>
+          <a href="https://g.page/r/CZpvWqI1Hb0AEAE/review" target="_blank" rel="noopener"
+             data-testid="voices-write-review"
+             class="pill-btn inline-flex items-center gap-2 bg-ink text-bone px-5 py-3 rounded-full text-[10px] tracking-[0.24em] uppercase">
+             <span>Write a Review</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Carousel -->
+      <div class="col-span-12 md:col-span-8 md:pl-6 relative">
+        <div id="voicesTrack" class="relative min-h-[380px] md:min-h-[340px]">
+          <!-- Slide 1 · Gowri -->
+          <article class="voice-slide absolute inset-0 opacity-0 transition-opacity duration-700" data-testid="voice-slide-1">
+            <div class="text-crimson text-2xl mb-6">★★★★★</div>
+            <blockquote class="font-serif text-3xl md:text-4xl leading-tight tracking-[-0.005em]">
+              &ldquo;I recently had dresses made by Yana Designer and they turned out
+              <span class="italic">absolutely stunning</span>. Flattering, comfortable, and delivered on time.
+              If you're looking to bring your dream outfit to life —
+              I highly recommend Yana.&rdquo;
+            </blockquote>
+            <div class="mt-8 flex items-center justify-between border-t border-ink/20 pt-5">
+              <div>
+                <div class="font-serif italic text-xl">Gowri</div>
+                <div class="text-[10px] tracking-[0.24em] uppercase text-ash mt-1">Verified customer · Oct 2024</div>
+              </div>
+              <div class="text-[10px] tracking-[0.24em] uppercase text-ash">Custom Outfits</div>
+            </div>
+          </article>
+
+          <!-- Slide 2 · yashin -->
+          <article class="voice-slide absolute inset-0 opacity-0 transition-opacity duration-700" data-testid="voice-slide-2">
+            <div class="text-crimson text-2xl mb-6">★★★★★</div>
+            <blockquote class="font-serif text-3xl md:text-4xl leading-tight tracking-[-0.005em]">
+              &ldquo;An excellent experience at Yana Designer. The clothing fit
+              <span class="italic">perfectly</span>, staff was incredibly helpful, and the custom tailoring made
+              my outfit even more special. The store itself is beautifully designed —
+              a luxurious shopping environment.&rdquo;
+            </blockquote>
+            <div class="mt-8 flex items-center justify-between border-t border-ink/20 pt-5">
+              <div>
+                <div class="font-serif italic text-xl">Yashin</div>
+                <div class="text-[10px] tracking-[0.24em] uppercase text-ash mt-1">Verified customer · May 2024</div>
+              </div>
+              <div class="text-[10px] tracking-[0.24em] uppercase text-ash">Custom Tailoring · Fitting</div>
+            </div>
+          </article>
+
+          <!-- Slide 3 · Aggregate -->
+          <article class="voice-slide absolute inset-0 opacity-0 transition-opacity duration-700" data-testid="voice-slide-3">
+            <div class="text-crimson text-2xl mb-6">★★★★★</div>
+            <blockquote class="font-serif text-3xl md:text-4xl leading-tight tracking-[-0.005em]">
+              &ldquo;<span class="italic">Good fitting. Custom tailoring. Beautiful store. Helpful staff.</span>&rdquo;
+              <span class="block mt-3 text-base tracking-[0.24em] uppercase text-ash">— the four words that appear across our reviews, again and again.</span>
+            </blockquote>
+            <div class="mt-8 flex items-center justify-between border-t border-ink/20 pt-5">
+              <div>
+                <div class="font-serif italic text-xl">Aggregate · 71 reviews</div>
+                <div class="text-[10px] tracking-[0.24em] uppercase text-ash mt-1">Public listings</div>
+              </div>
+              <div class="text-[10px] tracking-[0.24em] uppercase text-ash">4.7 / 5 · Verified</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Controls -->
+        <div class="mt-10 flex items-center justify-between">
+          <div class="flex items-center gap-3" id="voiceDots" data-testid="voices-dots">
+            <button class="voice-dot h-1.5 w-8 bg-ink" data-idx="0" aria-label="Voice 1" data-testid="voice-dot-1"></button>
+            <button class="voice-dot h-1.5 w-8 bg-ink/25" data-idx="1" aria-label="Voice 2" data-testid="voice-dot-2"></button>
+            <button class="voice-dot h-1.5 w-8 bg-ink/25" data-idx="2" aria-label="Voice 3" data-testid="voice-dot-3"></button>
+          </div>
+          <div class="flex items-center gap-3">
+            <button id="voicePrev" data-testid="voices-prev"
+                    class="w-11 h-11 rounded-full border border-ink flex items-center justify-center hover:bg-ink hover:text-bone transition-colors" aria-label="Previous voice">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <button id="voiceNext" data-testid="voices-next"
+                    class="w-11 h-11 rounded-full border border-ink flex items-center justify-center hover:bg-ink hover:text-bone transition-colors" aria-label="Next voice">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ MEASUREMENT FORM ============================ -->
+  <section id="measure" class="relative px-6 md:px-10 py-28 md:py-40 bg-ink text-bone">
+    <div class="grid grid-cols-12 gap-8 md:gap-10">
+      <div class="col-span-12 md:col-span-4">
+        <div class="text-[10px] tracking-[0.32em] uppercase text-bone/60">Ⅳ · The Tape Measure</div>
+        <h3 class="mt-4 font-serif font-black text-5xl md:text-6xl leading-[0.9]">Book a <span class="italic">fitting.</span></h3>
+        <p class="mt-6 text-bone/75 leading-relaxed max-w-sm">
+          Fill in what you know — leave the rest. On submit, your details fly
+          straight to our WhatsApp and we'll write back with next steps.
+        </p>
+
+        <div class="mt-10 border-t border-bone/25 pt-6 space-y-4 text-sm">
+          <div class="flex justify-between gap-4">
+            <span class="text-bone/60 text-[10px] tracking-[0.24em] uppercase">Atelier</span>
+            <span class="text-right">Shop-720, 39th Cross Rd,<br/> 4th T Block East, Jayanagar,<br/> Bengaluru 560041</span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-bone/60 text-[10px] tracking-[0.24em] uppercase">WhatsApp</span>
+            <a href="https://wa.me/919611789190" target="_blank" rel="noopener" class="link-underline">+91 96117 89190</a>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-bone/60 text-[10px] tracking-[0.24em] uppercase">Hours</span>
+            <span class="text-right">Mon – Sun<br/>10:30 AM – 10:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form id="measureForm" class="col-span-12 md:col-span-8 md:pl-10" data-testid="measure-form" novalidate>
+
+        <!-- Personal -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+          <div>
+            <label class="field-label" for="fullName">Full Name</label>
+            <input class="field text-bone placeholder:text-bone/40 border-b border-bone/60 focus:border-b-crimson" id="fullName" type="text" placeholder="e.g. Ananya Rao" required data-testid="input-name" />
+          </div>
+          <div>
+            <label class="field-label" for="phone">Phone / WhatsApp</label>
+            <input class="field text-bone placeholder:text-bone/40 border-b border-bone/60 focus:border-b-crimson" id="phone" type="tel" placeholder="+91 98•••• ••••" required data-testid="input-phone" />
+          </div>
+          <div>
+            <label class="field-label" for="occasion">Occasion</label>
+            <select id="occasion" class="field text-bone bg-transparent border-b border-bone/60 focus:border-b-crimson" data-testid="input-occasion">
+              <option class="text-ink" value="Wedding">Wedding</option>
+              <option class="text-ink" value="Reception">Reception</option>
+              <option class="text-ink" value="Engagement">Engagement</option>
+              <option class="text-ink" value="Sangeet / Mehendi">Sangeet / Mehendi</option>
+              <option class="text-ink" value="Festive">Festive</option>
+              <option class="text-ink" value="Everyday Couture">Everyday Couture</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="eventDate">Event Date</label>
+            <input class="field text-bone bg-transparent border-b border-bone/60 focus:border-b-crimson" id="eventDate" type="date" data-testid="input-date" />
+          </div>
+        </div>
+
+        <!-- Category tabs -->
+        <div class="mt-14">
+          <div class="text-[10px] tracking-[0.28em] uppercase text-bone/60 mb-4">Select garments</div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" class="cat-tab active" data-cat="blouse" data-testid="tab-blouse">Blouse</button>
+            <button type="button" class="cat-tab" data-cat="lehenga" data-testid="tab-lehenga">Lehenga</button>
+            <button type="button" class="cat-tab" data-cat="gown" data-testid="tab-gown">Gown</button>
+            <button type="button" class="cat-tab" data-cat="kurti" data-testid="tab-kurti">Kurti</button>
+            <button type="button" class="cat-tab" data-cat="salwar" data-testid="tab-salwar">Salwar</button>
+          </div>
+        </div>
+
+        <!-- Blouse -->
+        <div class="cat-panel mt-10" data-panel="blouse">
+          <div class="flex items-baseline gap-4 mb-6">
+            <span class="font-serif italic text-3xl">Blouse</span>
+            <span class="text-[10px] tracking-[0.24em] uppercase text-bone/50">All values in inches</span>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+            <div><label class="field-label">Bust</label><input class="field text-bone border-bone/60" type="text" id="b_bust" placeholder="e.g. 34" data-testid="m-b-bust"/></div>
+            <div><label class="field-label">Waist</label><input class="field text-bone border-bone/60" type="text" id="b_waist" placeholder="e.g. 28" data-testid="m-b-waist"/></div>
+            <div><label class="field-label">Shoulder</label><input class="field text-bone border-bone/60" type="text" id="b_shoulder" placeholder="e.g. 14" data-testid="m-b-shoulder"/></div>
+            <div><label class="field-label">Sleeve Length</label><input class="field text-bone border-bone/60" type="text" id="b_sleeve" placeholder="e.g. 6" data-testid="m-b-sleeve"/></div>
+            <div><label class="field-label">Arm Hole</label><input class="field text-bone border-bone/60" type="text" id="b_armhole" placeholder="e.g. 15" data-testid="m-b-armhole"/></div>
+            <div><label class="field-label">Neck Depth (F/B)</label><input class="field text-bone border-bone/60" type="text" id="b_neck" placeholder="e.g. 5 / 6" data-testid="m-b-neck"/></div>
+          </div>
+        </div>
+
+        <!-- Lehenga -->
+        <div class="cat-panel mt-10 hidden" data-panel="lehenga">
+          <div class="flex items-baseline gap-4 mb-6">
+            <span class="font-serif italic text-3xl">Lehenga</span>
+            <span class="text-[10px] tracking-[0.24em] uppercase text-bone/50">All values in inches</span>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+            <div><label class="field-label">Waist</label><input class="field text-bone border-bone/60" type="text" id="l_waist" placeholder="e.g. 28" data-testid="m-l-waist"/></div>
+            <div><label class="field-label">Hip</label><input class="field text-bone border-bone/60" type="text" id="l_hip" placeholder="e.g. 38" data-testid="m-l-hip"/></div>
+            <div><label class="field-label">Length</label><input class="field text-bone border-bone/60" type="text" id="l_length" placeholder="e.g. 40" data-testid="m-l-length"/></div>
+          </div>
+        </div>
+
+        <!-- Gown -->
+        <div class="cat-panel mt-10 hidden" data-panel="gown">
+          <div class="flex items-baseline gap-4 mb-6">
+            <span class="font-serif italic text-3xl">Gown</span>
+            <span class="text-[10px] tracking-[0.24em] uppercase text-bone/50">All values in inches</span>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+            <div><label class="field-label">Bust</label><input class="field text-bone border-bone/60" type="text" id="g_bust" placeholder="e.g. 34" data-testid="m-g-bust"/></div>
+            <div><label class="field-label">Waist</label><input class="field text-bone border-bone/60" type="text" id="g_waist" placeholder="e.g. 28" data-testid="m-g-waist"/></div>
+            <div><label class="field-label">Hip</label><input class="field text-bone border-bone/60" type="text" id="g_hip" placeholder="e.g. 38" data-testid="m-g-hip"/></div>
+            <div><label class="field-label">Shoulder to Waist</label><input class="field text-bone border-bone/60" type="text" id="g_shoulderWaist" placeholder="e.g. 15" data-testid="m-g-sw"/></div>
+            <div><label class="field-label">Full Length</label><input class="field text-bone border-bone/60" type="text" id="g_length" placeholder="e.g. 55" data-testid="m-g-length"/></div>
+            <div><label class="field-label">Sleeve Length</label><input class="field text-bone border-bone/60" type="text" id="g_sleeve" placeholder="e.g. 22" data-testid="m-g-sleeve"/></div>
+          </div>
+        </div>
+
+        <!-- Kurti -->
+        <div class="cat-panel mt-10 hidden" data-panel="kurti">
+          <div class="flex items-baseline gap-4 mb-6">
+            <span class="font-serif italic text-3xl">Kurti</span>
+            <span class="text-[10px] tracking-[0.24em] uppercase text-bone/50">All values in inches</span>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+            <div><label class="field-label">Bust</label><input class="field text-bone border-bone/60" type="text" id="k_bust" placeholder="e.g. 34" data-testid="m-k-bust"/></div>
+            <div><label class="field-label">Waist</label><input class="field text-bone border-bone/60" type="text" id="k_waist" placeholder="e.g. 28" data-testid="m-k-waist"/></div>
+            <div><label class="field-label">Hip</label><input class="field text-bone border-bone/60" type="text" id="k_hip" placeholder="e.g. 38" data-testid="m-k-hip"/></div>
+            <div><label class="field-label">Length</label><input class="field text-bone border-bone/60" type="text" id="k_length" placeholder="e.g. 42" data-testid="m-k-length"/></div>
+            <div><label class="field-label">Sleeve Length</label><input class="field text-bone border-bone/60" type="text" id="k_sleeve" placeholder="e.g. 18" data-testid="m-k-sleeve"/></div>
+          </div>
+        </div>
+
+        <!-- Salwar -->
+        <div class="cat-panel mt-10 hidden" data-panel="salwar">
+          <div class="flex items-baseline gap-4 mb-6">
+            <span class="font-serif italic text-3xl">Salwar</span>
+            <span class="text-[10px] tracking-[0.24em] uppercase text-bone/50">All values in inches</span>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+            <div><label class="field-label">Waist</label><input class="field text-bone border-bone/60" type="text" id="s_waist" placeholder="e.g. 28" data-testid="m-s-waist"/></div>
+            <div><label class="field-label">Hip</label><input class="field text-bone border-bone/60" type="text" id="s_hip" placeholder="e.g. 38" data-testid="m-s-hip"/></div>
+            <div><label class="field-label">Thigh</label><input class="field text-bone border-bone/60" type="text" id="s_thigh" placeholder="e.g. 22" data-testid="m-s-thigh"/></div>
+            <div><label class="field-label">Length</label><input class="field text-bone border-bone/60" type="text" id="s_length" placeholder="e.g. 40" data-testid="m-s-length"/></div>
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="mt-14">
+          <label class="field-label" for="notes">Design Notes (fabric, colour, references)</label>
+          <textarea id="notes" rows="3" class="field text-bone border-bone/60" placeholder="I saw a maroon velvet lehenga on your Instagram…" data-testid="input-notes"></textarea>
+        </div>
+
+        <!-- Submit -->
+        <div class="mt-14 flex flex-col md:flex-row md:items-center gap-6 justify-between">
+          <p class="text-xs text-bone/50 max-w-sm">By submitting, you'll be forwarded to WhatsApp with your details pre-filled. You can review before sending.</p>
+          <button type="submit" data-testid="submit-whatsapp"
+                  class="pill-btn inline-flex items-center gap-3 border border-bone bg-bone text-ink px-8 py-5 rounded-full text-[11px] tracking-[0.28em] uppercase">
+            <span>Confirm via WhatsApp →</span>
+          </button>
+        </div>
+
+        <div id="formStatus" class="mt-6 text-xs text-crimson hidden" data-testid="form-status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================ FOLLOW / REVIEWS STRIP ============================ -->
+  <section id="follow" class="relative px-6 md:px-10 py-20 md:py-28 border-t border-ink/15 bg-bone2">
+    <div class="grid grid-cols-12 gap-8 items-end">
+      <div class="col-span-12 md:col-span-6">
+        <div class="text-[10px] tracking-[0.32em] uppercase text-ash">Ⅴ · Beyond the Atelier</div>
+        <h3 class="mt-4 font-serif font-black text-5xl md:text-7xl leading-[0.9]">Follow the <span class="italic">stitches.</span></h3>
+        <p class="mt-6 text-ink/75 max-w-lg leading-relaxed">
+          Peek behind the sewing tables on Instagram, or read what our brides,
+          mothers and little princesses have said about the fittings.
+        </p>
+      </div>
+      <div class="col-span-12 md:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a href="https://www.instagram.com/yanadesignerofficial/" target="_blank" rel="noopener"
+           data-testid="strip-instagram"
+           class="group border border-ink p-6 md:p-8 flex flex-col justify-between h-40 md:h-48 hover:bg-ink hover:text-bone transition-colors duration-500">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] tracking-[0.28em] uppercase">@yanadesignerofficial</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </div>
+          <div class="flex items-end justify-between">
+            <span class="font-serif italic text-3xl md:text-4xl leading-none">Instagram</span>
+            <span class="text-[10px] tracking-[0.28em] uppercase group-hover:translate-x-1 transition-transform">Follow →</span>
+          </div>
+        </a>
+
+ <a href="https://www.google.com/maps/search/?api=1&query=Yana+Designer+Jayanagar+Bangalore" target="_blank" rel="noopener"
+           data-testid="strip-reviews"
+           class="group border border-ink p-6 md:p-8 flex flex-col justify-between h-40 md:h-48 hover:bg-ink hover:text-bone transition-colors duration-500">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] tracking-[0.28em] uppercase">Google Business</span>
+            <div class="flex gap-0.5 text-crimson group-hover:text-bone">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+          </div>
+          <div class="flex items-end justify-between">
+            <span class="font-serif italic text-3xl md:text-4xl leading-none">Reviews</span>
+            <span class="text-[10px] tracking-[0.28em] uppercase group-hover:translate-x-1 transition-transform">Read on Maps →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ VISIT / FOOTER ============================ -->
+  <section id="visit" class="relative px-6 md:px-10 py-28 md:py-40">
+    <div class="flex flex-wrap items-baseline justify-between mb-14 gap-6">
+      <h3 class="font-serif font-black text-6xl md:text-[12vw] leading-[0.85]">Visit <span class="italic text-crimson">Us.</span></h3>
+      <span class="text-[10px] tracking-[0.28em] uppercase text-ash">Ⅵ · The Address</span>
+    </div>
+
+    <div class="grid grid-cols-12 gap-8 md:gap-10">
+      <div class="col-span-12 md:col-span-4 space-y-8">
+        <div>
+          <div class="text-[10px] tracking-[0.28em] uppercase text-ash mb-2">Atelier</div>
+          <p class="font-serif text-xl leading-snug">
+            Shop-720, 39th Cross Rd,<br/>
+            4th T Block East,<br/>
+            Pattabhirama Nagar, Jayanagar,<br/>
+            Bengaluru, Karnataka 560041.
+          </p>
+        </div>
+        <div>
+          <div class="text-[10px] tracking-[0.28em] uppercase text-ash mb-2">Contact</div>
+          <a href="tel:+919611789190" class="font-serif text-xl link-underline" data-testid="footer-phone">+91 96117 89190</a><br/>
+          <a href="https://wa.me/919611789190" target="_blank" rel="noopener" class="font-serif text-xl link-underline" data-testid="footer-whatsapp">WhatsApp the Atelier</a>
+        </div>
+        <div>
+          <div class="text-[10px] tracking-[0.28em] uppercase text-ash mb-2">Social</div>
+          <a href="https://www.instagram.com/yanadesignerofficial/" target="_blank" rel="noopener" class="font-serif text-xl link-underline" data-testid="footer-instagram">@yanadesignerofficial</a><br/>
+          <a href="https://www.google.com/maps/search/?api=1&query=Yana+Designer+Jayanagar+Bangalore" target="_blank" rel="noopener" class="font-serif text-xl link-underline" data-testid="footer-reviews">Google Reviews</a>
+        </div>
+      </div>
+
+      <div class="col-span-12 md:col-span-4">
+        <div class="text-[10px] tracking-[0.28em] uppercase text-ash mb-2">Hours</div>
+        <ul class="font-serif text-lg space-y-1">
+          <li class="flex justify-between border-b border-ink/15 py-2"><span>Monday</span><span class="italic">10:30 – 22:00</span></li>
+          <li class="flex justify-between border-b border-ink/15 py-2"><span>Tuesday</span><span class="italic">10:30 – 22:00</span></li>
+          <li class="flex justify-between border-b border-ink/15 py-2"><span>Wednesday</span><span class="italic">10:30 – 22:00</span></li>
+          <li class="flex justify-between border-b border-ink/15 py-2"><span>Thursday</span><span class="italic">10:30 – 22:00</span></li>
+          <li class="flex justify-between border-b border-ink/15 py-2"><span>Friday</span><span class="italic">10:30 – 22:00</span></li>
+          <li class="flex justify-between border-b border-ink/15 py-2"><span>Saturday</span><span class="italic">10:30 – 22:00</span></li>
+          <li class="flex justify-between py-2"><span>Sunday</span><span class="italic">2:00 – 7:00</span></li>
+        </ul>
+      </div>
+
+      <div class="col-span-12 md:col-span-4">
+        <div class="text-[10px] tracking-[0.28em] uppercase text-ash mb-2">Map</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Yana+Designer+Jayanagar+Bangalore" target="_blank" rel="noopener"
+           class="block border border-ink p-6 aspect-[4/5] relative overflow-hidden group" data-testid="footer-map">
+          <div class="absolute inset-0 bg-[linear-gradient(#12121215_1px,transparent_1px),linear-gradient(90deg,#12121215_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+          <div class="relative h-full flex flex-col justify-between">
+            <div class="text-[10px] tracking-[0.28em] uppercase">4th T Block · Jayanagar</div>
+            <div class="w-3 h-3 rounded-full bg-crimson mx-auto animate-pulse"></div>
+            <div class="text-[10px] tracking-[0.28em] uppercase group-hover:underline">Open in Google Maps →</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <footer class="mt-24 pt-8 border-t border-ink/25 flex flex-wrap items-center justify-between text-[10px] tracking-[0.28em] uppercase text-ash gap-4">
+      <span>© <span id="year"></span> Yana Designer · Bengaluru</span>
+      <span class="italic font-serif normal-case tracking-normal text-sm text-ink">Made with needle, thread, and love.</span>
+      <a href="https://wa.me/919611789190" target="_blank" rel="noopener" class="link-underline text-ink">Book a Fitting →</a>
+    </footer>
+  </section>
+
+  <!-- ============================ SCRIPTS ============================ -->
+  <script>
+    // ---------- YEAR ----------
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- PRELOADER (00 → 100 counter, then fade) ----------
+    const preCount = document.getElementById('pre-count');
+    let n = 0;
+    const preTimer = setInterval(() => {
+      n = Math.min(100, n + Math.floor(Math.random()*9)+3);
+      preCount.textContent = String(n).padStart(2,'0');
+      if (n >= 100) { clearInterval(preTimer); }
+    }, 60);
+
+    // ---------- CUSTOM CURSOR ----------
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mx=0,my=0,rx=0,ry=0;
+    window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate3d(${mx-3}px,${my-3}px,0)`; });
+    function cursorLoop(){ rx += (mx-rx)*0.15; ry += (my-ry)*0.15; ring.style.transform = `translate3d(${rx-18}px,${ry-18}px,0)`; requestAnimationFrame(cursorLoop); }
+    cursorLoop();
+    document.querySelectorAll('a, button, input, textarea, select, label, .frame, .cat-tab').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+    // ---------- LENIS SMOOTH SCROLL (safe init) ----------
+    let lenis = null;
+    try {
+      if (typeof Lenis !== 'undefined') {
+        lenis = new Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+        });
+        function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+      }
+    } catch (err) { console.warn('Lenis failed to init, falling back to native scroll:', err); }
+
+    // Anchor scroll (via Lenis if available, else native)
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (id && id.length > 1 && document.querySelector(id)) {
+          e.preventDefault();
+          if (lenis) lenis.scrollTo(id, { offset: -60 });
+          else document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ---------- GSAP + ScrollTrigger ----------
+    gsap.registerPlugin(ScrollTrigger);
+    if (lenis) lenis.on('scroll', ScrollTrigger.update);
+
+    // Preloader out + Hero reveal
+    window.addEventListener('load', () => {
+      const tl = gsap.timeline();
+      tl.to('#preloader .big', { yPercent: -100, duration: 1.1, ease: 'expo.inOut', delay: 0.4 })
+        .to('#preloader', { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, '-=0.9')
+        .from('nav.top', { y: -40, opacity: 0, duration: 0.9, ease: 'power3.out' }, '-=0.6')
+        .to('.clip-line', { y: 0, duration: 1.3, ease: 'expo.out', stagger: 0.12 }, '-=0.8')
+        .from('#heroImg', { scale: 1.15, duration: 1.6, ease: 'expo.out' }, '-=1.2')
+        .from('[data-testid="hero-image-frame"]', { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.out' }, '-=1.6');
+    });
+
+    // Reveal-up on scroll
+    gsap.utils.toArray('.reveal-up').forEach(el => {
+      gsap.to(el, {
+        opacity: 1, y: 0, duration: 1.1, ease: 'expo.out',
+        scrollTrigger: { trigger: el, start: 'top 88%' }
+      });
+    });
+
+    // Parallax imgs
+    gsap.utils.toArray('img[data-speed]').forEach(img => {
+      const speed = parseFloat(img.dataset.speed) || -0.1;
+      gsap.to(img, {
+        yPercent: speed * 100,
+        ease: 'none',
+        scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+    });
+
+    // Chapter numbers slide
+    gsap.utils.toArray('.chapter').forEach(ch => {
+      const num = ch.querySelector('.chapter-num');
+      gsap.from(num, {
+        x: -80, opacity: 0, duration: 1.2, ease: 'expo.out',
+        scrollTrigger: { trigger: ch, start: 'top 80%' }
+      });
+    });
+
+    // Marquee — infinite loop with scroll velocity boost
+    const ticker = document.getElementById('ticker');
+    const trackWidth = () => ticker.firstElementChild.getBoundingClientRect().width + 64;
+    let tickerTween = gsap.to(ticker, {
+      x: () => -trackWidth(),
+      duration: 30,
+      ease: 'none',
+      repeat: -1,
+      modifiers: { x: (x) => (parseFloat(x) % trackWidth()) + 'px' }
+    });
+    ScrollTrigger.create({
+      trigger: ticker,
+      start: 'top bottom',
+      end: 'bottom top',
+      onUpdate: (self) => {
+        const v = Math.min(3, Math.abs(self.getVelocity()) / 1200 + 1);
+        gsap.to(tickerTween, { timeScale: v, duration: 0.4, overwrite: true });
+      }
+    });
+
+    // ---------- TESTIMONIALS CAROUSEL ----------
+    (function () {
+      const slides = document.querySelectorAll('.voice-slide');
+      const dots = document.querySelectorAll('.voice-dot');
+      const prev = document.getElementById('voicePrev');
+      const next = document.getElementById('voiceNext');
+      if (!slides.length) return;
+
+      let idx = 0;
+      let auto;
+
+      function show(i) {
+        idx = (i + slides.length) % slides.length;
+        slides.forEach((s, k) => {
+          s.style.opacity = k === idx ? '1' : '0';
+          s.style.pointerEvents = k === idx ? 'auto' : 'none';
+          s.style.transform = k === idx ? 'translateY(0)' : 'translateY(8px)';
+        });
+        dots.forEach((d, k) => {
+          d.classList.toggle('bg-ink', k === idx);
+          d.classList.toggle('bg-ink/25', k !== idx);
+        });
+      }
+
+      function start() { stop(); auto = setInterval(() => show(idx + 1), 6000); }
+      function stop() { if (auto) clearInterval(auto); }
+
+      prev && prev.addEventListener('click', () => { show(idx - 1); start(); });
+      next && next.addEventListener('click', () => { show(idx + 1); start(); });
+      dots.forEach(d => d.addEventListener('click', () => { show(parseInt(d.dataset.idx, 10)); start(); }));
+
+      const track = document.getElementById('voicesTrack');
+      if (track) {
+        track.addEventListener('mouseenter', stop);
+        track.addEventListener('mouseleave', start);
+      }
+
+      show(0); start();
+    })();
+
+    // ---------- FORM TABS ----------
+    const tabs = document.querySelectorAll('.cat-tab');
+    tabs.forEach(t => {
+      t.addEventListener('click', () => {
+        t.classList.toggle('active');
+        const cat = t.dataset.cat;
+        const panel = document.querySelector(`.cat-panel[data-panel="${cat}"]`);
+        if (panel) panel.classList.toggle('hidden');
+      });
+    });
+
+    // ---------- FORM SUBMIT → WHATSAPP ----------
+    const form = document.getElementById('measureForm');
+    const status = document.getElementById('formStatus');
+
+    function val(id) { const el = document.getElementById(id); return el && el.value ? el.value.trim() : ''; }
+
+    function categoryActive(cat) {
+      const tab = document.querySelector(`.cat-tab[data-cat="${cat}"]`);
+      return tab && tab.classList.contains('active');
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      status.classList.add('hidden');
+
+      const name = val('fullName');
+      const phone = val('phone');
+      const occasion = val('occasion');
+      const date = val('eventDate');
+      const notes = val('notes');
+
+      if (!name || !phone) {
+        status.textContent = 'Please enter your name and phone before sending.';
+        status.classList.remove('hidden');
+        if (lenis) lenis.scrollTo('#measure', { offset: -60 });
+        else document.getElementById('measure').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      let msg = `*New Fitting Enquiry — Yana Designer*%0A%0A`;
+      msg += `*Name:* ${name}%0A`;
+      msg += `*Phone:* ${phone}%0A`;
+      msg += `*Occasion:* ${occasion}%0A`;
+      if (date) msg += `*Event Date:* ${date}%0A`;
+      msg += `%0A`;
+
+      const cats = [
+        { key: 'blouse', title: 'Blouse', fields: [
+          ['Bust','b_bust'], ['Waist','b_waist'], ['Shoulder','b_shoulder'],
+          ['Sleeve Length','b_sleeve'], ['Arm Hole','b_armhole'], ['Neck Depth','b_neck']
+        ]},
+        { key: 'lehenga', title: 'Lehenga', fields: [
+          ['Waist','l_waist'], ['Hip','l_hip'], ['Length','l_length']
+        ]},
+        { key: 'gown', title: 'Gown', fields: [
+          ['Bust','g_bust'], ['Waist','g_waist'], ['Hip','g_hip'],
+          ['Shoulder to Waist','g_shoulderWaist'], ['Full Length','g_length'], ['Sleeve Length','g_sleeve']
+        ]},
+        { key: 'kurti', title: 'Kurti', fields: [
+          ['Bust','k_bust'], ['Waist','k_waist'], ['Hip','k_hip'],
+          ['Length','k_length'], ['Sleeve Length','k_sleeve']
+        ]},
+        { key: 'salwar', title: 'Salwar', fields: [
+          ['Waist','s_waist'], ['Hip','s_hip'], ['Thigh','s_thigh'], ['Length','s_length']
+        ]},
+      ];
+
+      let hasAnyMeasure = false;
+      cats.forEach(c => {
+        if (!categoryActive(c.key)) return;
+        const lines = c.fields.map(([label,id]) => {
+          const v = val(id); return v ? `- ${label}: ${v}"` : null;
+        }).filter(Boolean);
+        if (lines.length) {
+          hasAnyMeasure = true;
+          msg += `*${c.title} Measurements (in inches)*%0A${lines.join('%0A')}%0A%0A`;
+        } else {
+          msg += `*${c.title}:* interested — measurements pending%0A%0A`;
+          hasAnyMeasure = true;
+        }
+      });
+
+      if (!hasAnyMeasure) {
+        msg += `_No garment selected — please advise._%0A%0A`;
+      }
+
+      if (notes) msg += `*Design Notes:* ${notes}%0A`;
+
+      const url = `https://wa.me/919611789190?text=${msg}`;
+
+      // Little success animation
+      const btn = form.querySelector('button[type="submit"] span');
+      const original = btn.textContent;
+      btn.textContent = 'Opening WhatsApp…';
+      setTimeout(() => { btn.textContent = original; }, 2500);
+
+      window.open(url, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
+
